@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Balcony Scene: From Page to Screen | Liceo Linguistico Workshop</title>
+  <!-- Tailwind CSS via CDN for instant GitHub Pages deployment -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Theatrical Serif), Inter (Clean UI), Courier Prime (Industry Screenplay Monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            script: ['"Courier Prime"', 'Courier', 'monospace'],
+          },
+          colors: {
+            midnight: '#0b101b',
+            slateStage: '#131b2e',
+            cardStage: '#19233c',
+            goldAccent: '#d4af37',
+            goldSoft: '#f3e5ab',
+            parchment: '#faf8f2',
+            ink: '#1a1a1a'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Screenplay Page Styling */
+    .screenplay-paper {
+      font-family: 'Courier Prime', Courier, monospace;
+      background-color: #faf8f2;
+      color: #18181b;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      line-height: 1.45;
+    }
+
+    .sp-slugline {
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 1.25rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .sp-action {
+      margin-bottom: 0.85rem;
+    }
+
+    .sp-character {
+      text-transform: uppercase;
+      margin-left: 34%;
+      margin-top: 0.85rem;
+      margin-bottom: 0.1rem;
+      font-weight: 700;
+    }
+
+    .sp-parenthetical {
+      margin-left: 26%;
+      margin-right: 22%;
+      margin-bottom: 0.1rem;
+      font-style: italic;
+    }
+
+    .sp-dialogue {
+      margin-left: 16%;
+      margin-right: 16%;
+      margin-bottom: 0.85rem;
+    }
+
+    .sp-transition {
+      text-transform: uppercase;
+      text-align: right;
+      margin-top: 0.85rem;
+      margin-bottom: 0.85rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .sp-character { margin-left: 25%; }
+      .sp-parenthetical { margin-left: 18%; margin-right: 12%; }
+      .sp-dialogue { margin-left: 8%; margin-right: 8%; }
+    }
+
+    /* Print Styles so "Print / Save PDF" prints ONLY the formatted screenplay cleanly */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-script-area, #printable-script-area * {
+        visibility: visible;
+      }
+      #printable-script-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        padding: 0.5in !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-midnight text-slate-200 font-sans antialiased selection:bg-goldAccent selection:text-midnight">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl border border-goldAccent/50 bg-slateStage px-4 py-3 text-sm text-goldSoft shadow-2xl transition-all duration-300">
+    <span class="inline-block h-2.5 w-2.5 rounded-full bg-goldAccent"></span>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <nav class="sticky top-0 z-40 border-b border-slate-800/80 bg-midnight/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-goldAccent/40 bg-goldAccent/10 font-serif text-lg font-bold text-goldAccent">II.2</span>
+        <span class="font-serif text-base font-semibold tracking-wide text-slate-100">The Balcony Scene</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
+        <a href="#source-text" class="rounded-full px-3 py-1.5 text-slate-300 transition hover:bg-slate-800 hover:text-goldSoft">1. Source Text</a>
+        <a href="#group-guide" class="rounded-full px-3 py-1.5 text-slate-300 transition hover:bg-slate-800 hover:text-goldSoft">2. Group of 4 Guide</a>
+        <a href="#formatting" class="rounded-full px-3 py-1.5 text-slate-300 transition hover:bg-slate-800 hover:text-goldSoft">3. Format & Model</a>
+        <a href="#studio" class="rounded-full border border-goldAccent/50 bg-goldAccent/15 px-3.5 py-1.5 font-medium text-goldSoft transition hover:bg-goldAccent hover:text-midnight">4. Script Studio</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO HEADER -->
+  <header class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-slateStage via-midnight to-midnight py-16 sm:py-24">
+    <!-- Subtle decorative theatrical glow -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-goldAccent/10 blur-3xl"></div>
+
+    <div class="relative mx-auto max-w-4xl px-4 text-center">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-goldAccent/30 bg-goldAccent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-goldAccent">
+        <span>5th Year Liceo Linguistico</span>
+        <span>•</span>
+        <span>English Literature & Drama Workshop</span>
+      </div>
+
+      <h1 class="font-serif text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl">
+        The Balcony Scene:<br />
+        <span class="italic font-normal text-goldSoft">From Page to Screen</span>
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        William Shakespeare’s <em class="text-white">Romeo and Juliet</em> (Act II, Scene 2) is not merely a love poem—it is a high-stakes nocturnal encounter separated by vertical space and mortal danger. Work in groups of four to transform Shakespeare’s verse into a tight, 3-to-4-page modern or classical screenplay.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#source-text" class="rounded-xl bg-goldAccent px-5 py-3 text-sm font-semibold text-midnight shadow-lg shadow-goldAccent/20 transition hover:bg-goldSoft">
+          Explore Original English Text
+        </a>
+        <a href="#studio" class="rounded-xl border border-slate-700 bg-slateStage px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-goldAccent/50 hover:text-goldSoft">
+          Open Live Screenplay Studio
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-24 px-4 py-14 sm:py-20">
+
+    <!-- =====================================================================
+         SECTION 1: THE SOURCE TEXT (ACT II, SCENE 2)
+    ====================================================================== -->
+    <section id="source-text" class="scroll-mt-20">
+      <div class="mb-8 flex flex-col justify-between gap-4 border-b border-slate-800 pb-6 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">Part 01 • Literary Foundation</span>
+          <h2 class="mt-1 font-serif text-3xl font-bold text-white sm:text-4xl">The Source Text: Act II, Scene 2</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+            The original scene spans ~190 lines. To build a short film script, we break it down into <strong class="text-slate-200">5 essential dramatic beats</strong>. Toggle the extended text on any beat to inspect Shakespeare’s full language and linguistic glosses.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="toggleAllBeats(true)" class="rounded-lg border border-slate-700 bg-slateStage px-3 py-2 text-xs font-medium text-slate-300 hover:border-goldAccent/40 hover:text-white">
+            Expand All Beats
+          </button>
+          <button onclick="toggleAllBeats(false)" class="rounded-lg border border-slate-700 bg-slateStage px-3 py-2 text-xs font-medium text-slate-300 hover:border-goldAccent/40 hover:text-white">
+            Collapse All
+          </button>
+        </div>
+      </div>
+
+      <!-- Beats Container (Populated by JS) -->
+      <div id="beats-container" class="space-y-5"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: STEP-BY-STEP GUIDE FOR GROUPS OF 4
+    ====================================================================== -->
+    <section id="group-guide" class="scroll-mt-20">
+      <div class="mb-8 border-b border-slate-800 pb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">Part 02 • Collaborative Workflow</span>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-white sm:text-4xl">Workshop Guide for Groups of 4</h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+          Target output: <strong class="text-slate-200">3 to 4 formatted screenplay pages</strong> (~3–4 minutes of screen time). Divide your team into four specialized production roles so every student leads both linguistic analysis and cinematic storytelling.
+        </p>
+      </div>
+
+      <!-- 4 Role Cards -->
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Role 1 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slateStage p-6 transition hover:border-goldAccent/40">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-goldAccent/15 px-2.5 py-1 text-xs font-bold text-goldAccent">ROLE 01</span>
+              <span class="text-xs text-slate-400">World-Building</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Concept &amp; Setting Director</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Establishes the era, location, and visual atmosphere (e.g., Renaissance Verona, 1990s urban fire escape, or a modern high-security mansion).
+            </p>
+          </div>
+          <div class="mt-5 border-t border-slate-800 pt-3 text-xs text-goldSoft">
+            <strong>Key Deliverable:</strong> Writes all <code>SLUGLINES</code> and defines physical obstacles (walls, cameras, guards).
+          </div>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slateStage p-6 transition hover:border-goldAccent/40">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-goldAccent/15 px-2.5 py-1 text-xs font-bold text-goldAccent">ROLE 02</span>
+              <span class="text-xs text-slate-400">Adaptation</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Text Editor &amp; Linguist</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Cuts 190 original lines down to 25–30 high-impact lines. Chooses between pure Early Modern English, modernized dialogue, or a bilingual/hybrid blend.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-slate-800 pt-3 text-xs text-goldSoft">
+            <strong>Key Deliverable:</strong> Preserves dramatic meaning and prevents false-friend errors (e.g., <em>wherefore</em> = why).
+          </div>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slateStage p-6 transition hover:border-goldAccent/40">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-goldAccent/15 px-2.5 py-1 text-xs font-bold text-goldAccent">ROLE 03</span>
+              <span class="text-xs text-slate-400">Visuals</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Action &amp; Camera Writer</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Translates Shakespeare’s metaphors (light, shadow, height) into physical gestures, lighting cues, and implied camera framing in the present tense.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-slate-800 pt-3 text-xs text-goldSoft">
+            <strong>Key Deliverable:</strong> Writes crisp <code>ACTION LINES</code> showing only what the camera sees and hears.
+          </div>
+        </div>
+
+        <!-- Role 4 -->
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slateStage p-6 transition hover:border-goldAccent/40">
+          <div>
+            <div class="mb-4 flex items-center justify-between">
+              <span class="rounded-lg bg-goldAccent/15 px-2.5 py-1 text-xs font-bold text-goldAccent">ROLE 04</span>
+              <span class="text-xs text-slate-400">Pacing &amp; Format</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">Script Supervisor &amp; Editor</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Enforces industry screenplay formatting, crafts concise acting cues (parentheticals), and leads the timed table read to ensure a 3–4 minute pace.
+            </p>
+          </div>
+          <div class="mt-5 border-t border-slate-800 pt-3 text-xs text-goldSoft">
+            <strong>Key Deliverable:</strong> Final formatting check, <code>(parentheticals)</code>, and runtime verification.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 80-90 Minute Timeline Checklist -->
+      <div class="mt-8 rounded-2xl border border-slate-800 bg-slateStage/70 p-6 sm:p-8">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-serif text-xl font-bold text-white">80-Minute Classroom Timeline Checklist</h3>
+          <span id="checklist-progress" class="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-goldSoft">0 / 4 Steps Completed</span>
+        </div>
+
+        <div class="grid gap-3 md:grid-cols-2" id="timeline-checklist">
+          <label class="flex cursor-pointer items-start gap-3.5 rounded-xl border border-slate-800 bg-midnight/60 p-4 transition hover:border-goldAccent/40">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 h-4 w-4 accent-goldAccent rounded" />
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white">1. Choose the Concept &amp; Setting</span>
+                <span class="rounded bg-slate-800 px-2 py-0.5 text-xs text-goldAccent">10 min</span>
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Agree on time period, setting, and how lethal the Capulet threat is in your adaptation.</p>
+            </div>
+          </label>
+
+          <label class="flex cursor-pointer items-start gap-3.5 rounded-xl border border-slate-800 bg-midnight/60 p-4 transition hover:border-goldAccent/40">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 h-4 w-4 accent-goldAccent rounded" />
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white">2. Select &amp; Cut the Lines</span>
+                <span class="rounded bg-slate-800 px-2 py-0.5 text-xs text-goldAccent">20 min</span>
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Pick 1–2 essential lines from each of the 5 beats above. Trim repetitive metaphors for cinematic speed.</p>
+            </div>
+          </label>
+
+          <label class="flex cursor-pointer items-start gap-3.5 rounded-xl border border-slate-800 bg-midnight/60 p-4 transition hover:border-goldAccent/40">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 h-4 w-4 accent-goldAccent rounded" />
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white">3. Draft Action &amp; Dialogue</span>
+                <span class="rounded bg-slate-800 px-2 py-0.5 text-xs text-goldAccent">35 min</span>
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Build your script in the Studio below. Show subtext—Juliet’s fear of discovery, Romeo’s urgency.</p>
+            </div>
+          </label>
+
+          <label class="flex cursor-pointer items-start gap-3.5 rounded-xl border border-slate-800 bg-midnight/60 p-4 transition hover:border-goldAccent/40">
+            <input type="checkbox" onchange="updateChecklist()" class="mt-1 h-4 w-4 accent-goldAccent rounded" />
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-semibold text-white">4. Table Read &amp; Timing Check</span>
+                <span class="rounded bg-slate-800 px-2 py-0.5 text-xs text-goldAccent">15 min</span>
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-400">Read aloud with a stopwatch. 1 formatted page ≈ 1 minute of screen time. Export your final script.</p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: SCREENPLAY FORMATTING CHEAT SHEET & MODEL EXCERPT
+    ====================================================================== -->
+    <section id="formatting" class="scroll-mt-20">
+      <div class="mb-8 border-b border-slate-800 pb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">Part 03 • Industry Craft</span>
+        <h2 class="mt-1 font-serif text-3xl font-bold text-white sm:text-4xl">Screenplay Rules &amp; Model Excerpt</h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+          Golden Rule of Screenwriting: <strong class="text-slate-200">Show, don’t tell.</strong> Never write internal thoughts like <em>“Romeo feels deeply in love.”</em> Write only what a camera can photograph and a microphone can record.
+        </p>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-12">
+        <!-- Left: Formatting Anatomy (5 cols) -->
+        <div class="space-y-4 lg:col-span-5">
+          <div class="rounded-xl border border-slate-800 bg-slateStage p-5">
+            <h4 class="font-script text-sm font-bold uppercase text-goldAccent">1. Slugline (Scene Heading)</h4>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">
+              Always ALL CAPS. Indicates <strong>INT.</strong> (Interior) or <strong>EXT.</strong> (Exterior), the exact <strong>LOCATION</strong>, and <strong>TIME OF DAY</strong>.<br />
+              <span class="mt-1.5 inline-block rounded bg-midnight px-2 py-1 font-script text-goldSoft">EXT. CAPULET COURTYARD - NIGHT</span>
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slateStage p-5">
+            <h4 class="font-script text-sm font-bold uppercase text-goldAccent">2. Action Lines</h4>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">
+              Written in the <strong>present tense</strong>, third person. Keep paragraphs short (2–4 lines max) to maintain visual momentum. Capitalize a character’s name the first time they appear.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slateStage p-5">
+            <h4 class="font-script text-sm font-bold uppercase text-goldAccent">3. Character &amp; (Parenthetical)</h4>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">
+              <strong>CHARACTER NAME</strong> is centered in ALL CAPS. Use a lowercase <em>(parenthetical)</em> sparingly beneath the name to indicate tone or a small physical beat while speaking.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-800 bg-slateStage p-5">
+            <h4 class="font-script text-sm font-bold uppercase text-goldAccent">4. Dialogue</h4>
+            <p class="mt-1 text-xs leading-relaxed text-slate-300">
+              Centered under the character name. Whether you keep Shakespeare’s verse or modernize it, keep exchanges crisp so characters react to each other in real time.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Courier Model Excerpt (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="screenplay-paper rounded-2xl p-6 sm:p-10 text-xs sm:text-sm">
+            <div class="mb-4 flex items-center justify-between border-b border-stone-300 pb-2 text-[11px] uppercase tracking-wider text-stone-500">
+              <span>Model Adaptation Excerpt (Hybrid Style)</span>
+              <span>Page 1 of 3</span>
+            </div>
+
+            <div class="sp-slugline">EXT. CAPULET MANSION - GARDEN - NIGHT</div>
+
+            <div class="sp-action">
+              High concrete walls topped with security sensors trap the garden in deep shadow. ROMEO (17), hoodie pulled up, presses his back against a cypress tree, fighting to steady his breath.
+            </div>
+
+            <div class="sp-action">
+              One story above, tall glass doors slide open. Warm amber bedroom light spills across a stone balcony. JULIET (14) steps out, resting her chin in her hand.
+            </div>
+
+            <div class="sp-character">ROMEO</div>
+            <div class="sp-parenthetical">(barely a whisper)</div>
+            <div class="sp-dialogue">
+              But, soft! what light through yonder window breaks? It is the east, and Juliet is the sun.
+            </div>
+
+            <div class="sp-action">
+              Juliet stares into the dark orchard, completely unaware she is being watched. She exhales a long, frustrated breath.
+            </div>
+
+            <div class="sp-character">JULIET</div>
+            <div class="sp-dialogue">
+              O Romeo, Romeo! Wherefore art thou Romeo? Deny thy father and refuse thy name...
+            </div>
+
+            <div class="sp-action">
+              A security floodlight flickers at the edge of the lawn. Romeo risks everything, stepping out of the shadows into a sliver of moonlight.
+            </div>
+
+            <div class="sp-character">ROMEO</div>
+            <div class="sp-dialogue">
+              I take thee at thy word! Call me but love, and I’ll be new baptized.
+            </div>
+
+            <div class="sp-action">
+              Juliet gasps, gripping the cold railing, scanning the dark below in panic.
+            </div>
+
+            <div class="sp-character">JULIET</div>
+            <div class="sp-parenthetical">(hushed, urgent)</div>
+            <div class="sp-dialogue">
+              What man art thou that thus bescreened in night so stumblest on my counsel?
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: INTERACTIVE GROUP SCREENPLAY BUILDER (LIVE STUDIO)
+    ====================================================================== -->
+    <section id="studio" class="scroll-mt-20">
+      <div class="mb-8 flex flex-col justify-between gap-4 border-b border-slate-800 pb-6 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-goldAccent">Part 04 • Live Collaborative Workspace</span>
+          <h2 class="mt-1 font-serif text-3xl font-bold text-white sm:text-4xl">Interactive Screenplay Studio</h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+            Build your group’s screenplay directly in the browser. Add scene headings, visual actions, and dialogue—or drop in Shakespeare’s beats with one click. Your work auto-saves locally in your browser.
+          </p>
+        </div>
+
+        <!-- Export Buttons -->
+        <div class="flex flex-wrap gap-2.5">
+          <button onclick="downloadTxt()" class="rounded-xl border border-goldAccent/50 bg-goldAccent/15 px-4 py-2.5 text-xs font-semibold text-goldSoft transition hover:bg-goldAccent hover:text-midnight">
+            Download .TXT Script
+          </button>
+          <button onclick="window.print()" class="rounded-xl bg-goldAccent px-4 py-2.5 text-xs font-semibold text-midnight shadow-lg shadow-goldAccent/20 transition hover:bg-goldSoft">
+            Print / Save as PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Studio Grid: Controls on Left (5 cols), Live Formatted Paper on Right (7 cols) -->
+      <div class="grid gap-8 lg:grid-cols-12">
+
+        <!-- LEFT: Editor Controls -->
+        <div class="space-y-6 lg:col-span-5">
+
+          <!-- Title Page / Header Metadata -->
+          <div class="rounded-2xl border border-slate-800 bg-slateStage p-5">
+            <h3 class="mb-3 font-serif text-lg font-bold text-white">1. Project &amp; Group Details</h3>
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="mb-1 block font-medium text-slate-400">Adaptation Title</label>
+                <input id="meta-title" type="text" value="THE BALCONY SCENE (ACT II, SCENE 2)" oninput="renderScript()" class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 text-slate-100 focus:border-goldAccent focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="mb-1 block font-medium text-slate-400">Group Name / Class</label>
+                  <input id="meta-group" type="text" placeholder="e.g., Group 3 - 5AL" oninput="renderScript()" class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 text-slate-100 focus:border-goldAccent focus:outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block font-medium text-slate-400">Chosen Setting</label>
+                  <select id="meta-setting" onchange="applySettingPreset()" class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 text-slate-100 focus:border-goldAccent focus:outline-none">
+                    <option value="Renaissance Verona">Classic Verona (1590s)</option>
+                    <option value="Modern Urban Fire Escape">Modern Urban Fire Escape</option>
+                    <option value="High-Security Surveillance Mansion">Surveillance / Cyberpunk Mansion</option>
+                    <option value="Custom Setting">Custom Setting</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="mb-1 block font-medium text-slate-400">Group Members (4 Roles)</label>
+                <input id="meta-members" type="text" placeholder="Director, Linguist, Camera Writer, Supervisor" oninput="renderScript()" class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 text-slate-100 focus:border-goldAccent focus:outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Add New Script Block -->
+          <div class="rounded-2xl border border-slate-800 bg-slateStage p-5">
+            <h3 class="mb-3 font-serif text-lg font-bold text-white">2. Add Screenplay Element</h3>
+
+            <!-- Element Type Tabs -->
+            <div class="mb-4 grid grid-cols-3 gap-1.5 rounded-xl bg-midnight p-1 text-xs font-medium">
+              <button type="button" id="tab-slugline" onclick="setBlockType('slugline')" class="rounded-lg bg-goldAccent py-2 font-semibold text-midnight transition">Slugline</button>
+              <button type="button" id="tab-action" onclick="setBlockType('action')" class="rounded-lg py-2 text-slate-400 transition hover:text-white">Action</button>
+              <button type="button" id="tab-dialogue" onclick="setBlockType('dialogue')" class="rounded-lg py-2 text-slate-400 transition hover:text-white">Dialogue</button>
+            </div>
+
+            <!-- Dynamic Form Fields -->
+            <div id="form-slugline" class="space-y-3 text-xs">
+              <label class="block font-medium text-slate-400">Scene Heading (INT./EXT. LOCATION - TIME)</label>
+              <input id="input-slugline" type="text" placeholder="EXT. CAPULET ORCHARD - NIGHT" class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 font-script uppercase text-slate-100 focus:border-goldAccent focus:outline-none" />
+            </div>
+
+            <div id="form-action" class="hidden space-y-3 text-xs">
+              <label class="block font-medium text-slate-400">Visual Action (Present tense, 2–4 lines)</label>
+              <textarea id="input-action" rows="3" placeholder="Romeo steps out of the shadows into the pale moonlight, looking up at Juliet's balcony." class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 text-slate-100 focus:border-goldAccent focus:outline-none"></textarea>
+            </div>
+
+            <div id="form-dialogue" class="hidden space-y-3 text-xs">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-medium text-slate-400">Character</label>
+                  <input id="input-character" type="text" value="ROMEO" placeholder="ROMEO / JULIET / NURSE" class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 font-script uppercase text-slate-100 focus:border-goldAccent focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block font-medium text-slate-400">Parenthetical (Optional)</label>
+                  <input id="input-parenthetical" type="text" placeholder="whispering / alarmed" class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 italic text-slate-100 focus:border-goldAccent focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block font-medium text-slate-400">Dialogue Line</label>
+                <textarea id="input-dialogue" rows="3" placeholder="Enter Shakespearean or modernized dialogue..." class="w-full rounded-lg border border-slate-700 bg-midnight px-3 py-2 text-slate-100 focus:border-goldAccent focus:outline-none"></textarea>
+              </div>
+            </div>
+
+            <button type="button" onclick="addBlockFromForm()" class="mt-4 w-full rounded-xl bg-goldAccent py-2.5 text-xs font-bold uppercase tracking-wider text-midnight transition hover:bg-goldSoft">
+              + Insert into Screenplay
+            </button>
+          </div>
+
+          <!-- Quick Insert Shakespeare Beats -->
+          <div class="rounded-2xl border border-slate-800 bg-slateStage p-5">
+            <h3 class="mb-2 font-serif text-base font-bold text-white">3. Quick-Insert Shakespeare Beats</h3>
+            <p class="mb-3 text-xs text-slate-400">Click any beat below to append its iconic dialogue block directly to your draft:</p>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button onclick="insertBeatPreset(0)" class="rounded-lg border border-slate-700 bg-midnight px-2.5 py-1.5 text-slate-300 hover:border-goldAccent hover:text-goldSoft">+ Beat 1: Sunlight</button>
+              <button onclick="insertBeatPreset(1)" class="rounded-lg border border-slate-700 bg-midnight px-2.5 py-1.5 text-slate-300 hover:border-goldAccent hover:text-goldSoft">+ Beat 2: Wherefore</button>
+              <button onclick="insertBeatPreset(2)" class="rounded-lg border border-slate-700 bg-midnight px-2.5 py-1.5 text-slate-300 hover:border-goldAccent hover:text-goldSoft">+ Beat 3: The Reveal</button>
+              <button onclick="insertBeatPreset(3)" class="rounded-lg border border-slate-700 bg-midnight px-2.5 py-1.5 text-slate-300 hover:border-goldAccent hover:text-goldSoft">+ Beat 4: Inconstant Moon</button>
+              <button onclick="insertBeatPreset(4)" class="rounded-lg border border-slate-700 bg-midnight px-2.5 py-1.5 text-slate-300 hover:border-goldAccent hover:text-goldSoft">+ Beat 5: Sweet Sorrow</button>
+            </div>
+          </div>
+
+          <!-- Manage Blocks List -->
+          <div class="rounded-2xl border border-slate-800 bg-slateStage p-5">
+            <div class="mb-3 flex items-center justify-between">
+              <h3 class="font-serif text-base font-bold text-white">4. Reorder or Delete Blocks</h3>
+              <button onclick="resetDemoScript()" class="text-xs text-rose-400 hover:underline">Reset Starter Draft</button>
+            </div>
+            <div id="block-manager-list" class="max-h-60 space-y-2 overflow-y-auto pr-1 text-xs"></div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Live Formatted Screenplay Page -->
+        <div class="lg:col-span-7">
+          <!-- Runtime & Page Counter Bar -->
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slateStage px-4 py-2.5 text-xs">
+            <div class="flex items-center gap-4">
+              <span class="text-slate-400">Est. Pages: <strong id="stat-pages" class="text-white">1.0</strong> <span class="text-slate-500">(Target: 3–4)</span></span>
+              <span class="text-slate-400">Est. Screen Time: <strong id="stat-time" class="text-goldSoft">1 min 00 sec</strong></span>
+            </div>
+            <span class="text-[11px] text-slate-400">Rule of thumb: 1 page ≈ 1 minute</span>
+          </div>
+
+          <!-- Printable Paper Area -->
+          <div id="printable-script-area" class="screenplay-paper min-h-[680px] rounded-2xl p-6 sm:p-12 text-xs sm:text-sm">
+            <!-- Header Metadata -->
+            <div class="mb-8 border-b border-stone-300 pb-6 text-center">
+              <div id="preview-title" class="text-base sm:text-lg font-bold uppercase tracking-wide">THE BALCONY SCENE (ACT II, SCENE 2)</div>
+              <div class="mt-1 text-xs text-stone-600">Adapted from William Shakespeare’s <em>Romeo and Juliet</em></div>
+              <div id="preview-setting" class="mt-1 text-xs uppercase text-stone-500">Setting: Renaissance Verona</div>
+              <div id="preview-group" class="mt-3 text-xs font-bold text-stone-700"></div>
+              <div id="preview-members" class="mt-0.5 text-[11px] text-stone-600"></div>
+            </div>
+
+            <!-- Dynamic Screenplay Body -->
+            <div id="script-output"></div>
+
+            <!-- Footer -->
+            <div class="mt-12 pt-6 text-center text-xs font-bold uppercase tracking-widest text-stone-400">
+              — END OF SCENE —
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slateStage/50 py-10 text-center text-xs text-slate-400">
+    <div class="mx-auto max-w-4xl px-4">
+      <p class="font-serif text-sm text-slate-200">The Balcony Scene: From Page to Screen</p>
+      <p class="mt-1">Designed for 5th-Year Italian Liceo Linguistico English Literature &amp; Drama Classes • Ready for GitHub Pages</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: SOURCE DATA, INTERACTIVE WORKSPACE & EXPORT LOGIC
+  ====================================================================== -->
+  <script>
+    // 1. SHAKESPEAREAN SOURCE TEXT DATA (5 DRAMATIC BEATS)
+    const balconyBeats = [
+      {
+        id: 1,
+        title: "Beat 1: The Silent Observation",
+        linesRange: "Lines 1–32",
+        summary: "Romeo hides in the dark Capulet orchard beneath Juliet’s window. Seeing her appear above, he compares her radiance to the rising sun outshining the pale moon.",
+        iconicQuote: `ROMEO:\nBut, soft! what light through yonder window breaks?\nIt is the east, and Juliet is the sun.`,
+        extendedText: `ROMEO\nHe jests at scars that never felt a wound.\n[JULIET appears above at a window]\nBut, soft! what light through yonder window breaks?\nIt is the east, and Juliet is the sun.\nArise, fair sun, and kill the envious moon,\nWho is already sick and pale with grief,\nThat thou her maid art far more fair than she...\nSee, how she leans her cheek upon her hand!\nO, that I were a glove upon that hand,\nThat I might touch that cheek!`,
+        glosses: [
+          { term: "But, soft!", meaning: "Hold on / Wait a moment (an exclamation of sudden wonder)." },
+          { term: "Light / Sun vs. Moon", meaning: "Central antithesis: Juliet is associated with life-giving warmth and dawn, contrasting with the deadly darkness of the family feud." }
+        ],
+        presetBlock: {
+          type: "dialogue",
+          character: "ROMEO",
+          parenthetical: "barely a whisper, looking up",
+          text: "But, soft! what light through yonder window breaks? It is the east, and Juliet is the sun. O, that I were a glove upon that hand, that I might touch that cheek!"
+        }
+      },
+      {
+        id: 2,
+        title: "Beat 2: The Unaware Soliloquy",
+        linesRange: "Lines 33–49",
+        summary: "Believing she is alone in the night, Juliet questions why family names must dictate who we love, arguing that a name is an arbitrary social label.",
+        iconicQuote: `JULIET:\nO Romeo, Romeo! wherefore art thou Romeo?\nWhat's in a name? That which we call a rose\nBy any other name would smell as sweet.`,
+        extendedText: `JULIET\nAy me!\nROMEO [Aside]\nShe speaks: O, speak again, bright angel!\nJULIET\nO Romeo, Romeo! wherefore art thou Romeo?\nDeny thy father and refuse thy name;\nOr, if thou wilt not, be but sworn my love,\nAnd I'll no longer be a Capulet.\n...\n'Tis but thy name that is my enemy;\nThou art thyself, though not a Montague.\nWhat's Montague? it is nor hand, nor foot,\nNor arm, nor face, nor any other part\nBelonging to a man. O, be some other name!\nWhat's in a name? That which we call a rose\nBy any other name would smell as sweet.`,
+        glosses: [
+          { term: "Wherefore art thou Romeo?", meaning: "FALSE FRIEND ALERT: 'Wherefore' means 'WHY', not 'where'. Juliet asks: Why were you born a Montague?" },
+          { term: "Nominalism vs. Identity", meaning: "Juliet separates true human essence ('Thou art thyself') from inherited tribal labels ('Montague')." }
+        ],
+        presetBlock: {
+          type: "dialogue",
+          character: "JULIET",
+          parenthetical: "sighing into the dark, unaware",
+          text: "O Romeo, Romeo! wherefore art thou Romeo? What's in a name? That which we call a rose by any other name would smell as sweet."
+        }
+      },
+      {
+        id: 3,
+        title: "Beat 3: The Reveal & Mortal Danger",
+        linesRange: "Lines 50–84",
+        summary: "Romeo steps out of the shadows. Startled, Juliet warns him that her kinsmen will murder him on sight, while Romeo insists love gave him wings to climb the orchard walls.",
+        iconicQuote: `ROMEO:\nI take thee at thy word:\nCall me but love, and I'll be new baptized.\n\nJULIET:\nThe orchard walls are high and hard to climb,\nAnd the place death, considering who thou art.`,
+        extendedText: `ROMEO\nI take thee at thy word:\nCall me but love, and I'll be new baptized;\nHenceforth I never will be Romeo.\nJULIET\nWhat man art thou that thus bescreened in night\nSo stumblest on my counsel?\n...\nHow camest thou hither, tell me, and wherefore?\nThe orchard walls are high and hard to climb,\nAnd the place death, considering who thou art,\nIf any of my kinsmen find thee here.\nROMEO\nWith love's light wings did I o'er-perch these walls;\nFor stony limits cannot hold love out.`,
+        glosses: [
+          { term: "Bescreened in night", meaning: "Hidden or veiled by the darkness." },
+          { term: "Stumblest on my counsel", meaning: "Accidentally overhear my private thoughts." },
+          { term: "O'er-perch", meaning: "Fly over (continuing the bird/angel imagery)." }
+        ],
+        presetBlock: {
+          type: "dialogue",
+          character: "JULIET",
+          parenthetical: "startled, gripping the railing",
+          text: "The orchard walls are high and hard to climb, and the place death, considering who thou art, if any of my kinsmen find thee here."
+        }
+      },
+      {
+        id: 4,
+        title: "Beat 4: Vows & The Warning of Lightning",
+        linesRange: "Lines 85–141",
+        summary: "Embarrassed that Romeo overheard her confession, Juliet asks if he truly loves her. When he tries to swear by the moon, she stops him—fearing their sudden passion is too much like lightning.",
+        iconicQuote: `JULIET:\nO, swear not by the moon, the inconstant moon...\nIt is too rash, too unadvised, too sudden;\nToo like the lightning, which doth cease to be\nEre one can say 'It lightens.'`,
+        extendedText: `JULIET\nDost thou love me? I know thou wilt say 'Ay,'\nAnd I will take thy word...\nROMEO\nLady, by yonder blessed moon I swear\nThat tips with silver all these fruit-tree tops—\nJULIET\nO, swear not by the moon, the inconstant moon,\nThat monthly changes in her circled orb,\nLest that thy love prove likewise variable.\n...\nAlthough I joy in thee,\nI have no joy of this contract to-night:\nIt is too rash, too unadvised, too sudden;\nToo like the lightning, which doth cease to be\nEre one can say 'It lightens.'`,
+        glosses: [
+          { term: "Inconstant moon", meaning: "Because the moon waxes and wanes every month, Juliet rejects it as a symbol of fickle, changeable love." },
+          { term: "Too like the lightning", meaning: "Dramatic foreshadowing: their love is brilliant and intense, yet dangerously brief." }
+        ],
+        presetBlock: {
+          type: "dialogue",
+          character: "JULIET",
+          parenthetical: "serious, apprehensive",
+          text: "O, swear not by the moon, the inconstant moon! I have no joy of this contract to-night: it is too rash, too unadvised, too sudden; too like the lightning."
+        }
+      },
+      {
+        id: 5,
+        title: "Beat 5: The Marriage Pact & Farewell",
+        linesRange: "Lines 142–190",
+        summary: "Interrupted by the Nurse calling from inside, Juliet demands proof of honorable intent: marriage tomorrow. Dawn approaches as they linger in a bittersweet farewell.",
+        iconicQuote: `JULIET:\nIf that thy bent of love be honourable,\nThy purpose marriage, send me word to-morrow...\nGood night, good night! parting is such sweet sorrow,\nThat I shall say good night till it be morrow.`,
+        extendedText: `JULIET\nThree words, dear Romeo, and good night indeed.\nIf that thy bent of love be honourable,\nThy purpose marriage, send me word to-morrow,\nBy one that I'll procure to come to thee,\nWhere and what time thou wilt perform the rite;\nAnd all my fortunes at thy foot I'll lay\nAnd follow thee my lord throughout the world.\nNURSE [Within]\nMadam!\nJULIET\nI come, anon.—But if thou mean'st not well,\nI do beseech thee—\nNURSE [Within]\nMadam!\nJULIET\nBy and by, I come:—\nTo cease thy suit, and leave me to my grief:\nTo-morrow will I send.\n...\nGood night, good night! parting is such sweet sorrow,\nThat I shall say good night till it be morrow.`,
+        glosses: [
+          { term: "Bent of love", meaning: "Inclination, direction, or sincerity of your affection." },
+          { term: "Anon / By and by", meaning: "Immediately / In just a moment." },
+          { term: "Sweet sorrow", meaning: "Classic Shakespearean oxymoron capturing the pain of separation mixed with the joy of impending marriage." }
+        ],
+        presetBlock: {
+          type: "dialogue",
+          character: "JULIET",
+          parenthetical: "glancing back toward the bedroom door",
+          text: "If that thy bent of love be honourable, thy purpose marriage, send me word to-morrow. Good night, good night! Parting is such sweet sorrow."
+        }
+      }
+    ];
+
+    // 2. RENDER THE 5 SOURCE BEATS
+    function renderBeats() {
+      const container = document.getElementById('beats-container');
+      container.innerHTML = balconyBeats.map((beat, idx) => `
+        <article class="rounded-2xl border border-slate-800 bg-slateStage p-5 sm:p-6 transition hover:border-slate-700">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="rounded-md bg-goldAccent/15 px-2.5 py-0.5 text-xs font-bold text-goldAccent">${beat.linesRange}</span>
+                <h3 class="font-serif text-xl font-bold text-white">${beat.title}</h3>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">${beat.summary}</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="copyBeatQuote(${idx})" class="rounded-lg border border-slate-700 bg-midnight px-3 py-1.5 text-xs font-medium text-goldSoft transition hover:border-goldAccent hover:bg-goldAccent hover:text-midnight">
+                Copy Quote
+              </button>
+              <button onclick="toggleBeatDetails(${beat.id})" id="btn-beat-${beat.id}" class="rounded-lg border border-slate-700 bg-midnight px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:text-white">
+                Show Full Text &amp; Glosses
+              </button>
+            </div>
+          </div>
+
+          <!-- Iconic Quote Box -->
+          <div class="mt-4 rounded-xl border-l-4 border-goldAccent bg-midnight/80 p-4 font-serif italic text-sm sm:text-base leading-relaxed text-goldSoft whitespace-pre-line">${beat.iconicQuote}</div>
+
+          <!-- Expandable Full Shakespearean Text & Linguistic Glosses -->
+          <div id="details-beat-${beat.id}" class="mt-4 hidden border-t border-slate-800 pt-4">
+            <div class="grid gap-5 md:grid-cols-12">
+              <div class="md:col-span-7">
+                <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-400">Extended Original Text (First Folio / Q2)</h4>
+                <pre class="overflow-x-auto rounded-xl bg-midnight p-4 font-serif text-xs sm:text-sm leading-relaxed text-slate-200 whitespace-pre-wrap">${beat.extendedText}</pre>
+              </div>
+              <div class="md:col-span-5">
+                <h4 class="mb-2 text-xs font-bold uppercase tracking-wider text-goldAccent">Literary &amp; Linguistic Notes</h4>
+                <ul class="space-y-2.5 text-xs leading-relaxed">
+                  ${beat.glosses.map(g => `
+                    <li class="rounded-xl border border-slate-800 bg-midnight/60 p-3">
+                      <strong class="block text-goldSoft">${g.term}</strong>
+                      <span class="text-slate-300">${g.meaning}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function toggleBeatDetails(id) {
+      const panel = document.getElementById(`details-beat-${id}`);
+      const btn = document.getElementById(`btn-beat-${id}`);
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Hide Full Text' : 'Show Full Text & Glosses';
+    }
+
+    function toggleAllBeats(expand) {
+      balconyBeats.forEach(beat => {
+        const panel = document.getElementById(`details-beat-${beat.id}`);
+        const btn = document.getElementById(`btn-beat-${beat.id}`);
+        if (expand) {
+          panel.classList.remove('hidden');
+          btn.textContent = 'Hide Full Text';
+        } else {
+          panel.classList.add('hidden');
+          btn.textContent = 'Show Full Text & Glosses';
+        }
+      });
+    }
+
+    // Clipboard helper using fallback execCommand for maximum compatibility
+    function copyTextToClipboard(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message || 'Copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyBeatQuote(idx) {
+      const beat = balconyBeats[idx];
+      copyTextToClipboard(beat.iconicQuote, `Copied "${beat.title}" quote!`);
+    }
+
+    // Toast notification helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Checklist progress updater
+    function updateChecklist() {
+      const boxes = document.querySelectorAll('#timeline-checklist input[type="checkbox"]');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      document.getElementById('checklist-progress').textContent = `${checked} / ${boxes.length} Steps Completed`;
+    }
+
+    // 3. INTERACTIVE SCREENPLAY BUILDER STATE & LOGIC
+    const starterBlocks = [
+      {
+        type: 'slugline',
+        text: 'EXT. CAPULET ORCHARD - NIGHT'
+      },
+      {
+        type: 'action',
+        text: 'Moonlight filters through dense cypress trees. ROMEO (17) emerges from the shadows of the high stone wall, glancing nervously toward the house.'
+      },
+      {
+        type: 'action',
+        text: 'Above him, a wooden shutter swings open. Warm candlelight frames JULIET (14) as she steps onto the stone balcony.'
+      },
+      {
+        type: 'dialogue',
+        character: 'ROMEO',
+        parenthetical: 'whispering to himself',
+        text: 'But, soft! what light through yonder window breaks? It is the east, and Juliet is the sun.'
+      },
+      {
+        type: 'dialogue',
+        character: 'JULIET',
+        parenthetical: 'looking up at the stars, unaware',
+        text: 'O Romeo, Romeo! wherefore art thou Romeo? Deny thy father and refuse thy name...'
+      }
+    ];
+
+    let scriptBlocks = [];
+    let currentBlockType = 'slugline';
+
+    function loadSavedScript() {
+      try {
+        const saved = localStorage.getItem('balcony_workshop_script_v1');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          scriptBlocks = parsed.blocks || [...starterBlocks];
+          if (parsed.meta) {
+            document.getElementById('meta-title').value = parsed.meta.title || 'THE BALCONY SCENE (ACT II, SCENE 2)';
+            document.getElementById('meta-group').value = parsed.meta.group || '';
+            document.getElementById('meta-setting').value = parsed.meta.setting || 'Renaissance Verona';
+            document.getElementById('meta-members').value = parsed.meta.members || '';
+          }
+        } else {
+          scriptBlocks = JSON.parse(JSON.stringify(starterBlocks));
+        }
+      } catch (e) {
+        scriptBlocks = JSON.parse(JSON.stringify(starterBlocks));
+      }
+      renderScript();
+    }
+
+    function saveScriptState() {
+      try {
+        const payload = {
+          meta: {
+            title: document.getElementById('meta-title').value,
+            group: document.getElementById('meta-group').value,
+            setting: document.getElementById('meta-setting').value,
+            members: document.getElementById('meta-members').value
+          },
+          blocks: scriptBlocks
+        };
+        localStorage.setItem('balcony_workshop_script_v1', JSON.stringify(payload));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function setBlockType(type) {
+      currentBlockType = type;
+      ['slugline', 'action', 'dialogue'].forEach(t => {
+        const tab = document.getElementById(`tab-${t}`);
+        const form = document.getElementById(`form-${t}`);
+        if (t === type) {
+          tab.className = 'rounded-lg bg-goldAccent py-2 font-semibold text-midnight transition';
+          form.classList.remove('hidden');
+        } else {
+          tab.className = 'rounded-lg py-2 text-slate-400 transition hover:text-white';
+          form.classList.add('hidden');
+        }
+      });
+    }
+
+    function addBlockFromForm() {
+      if (currentBlockType === 'slugline') {
+        const val = document.getElementById('input-slugline').value.trim();
+        if (!val) return showToast('Please enter a Scene Heading (Slugline).');
+        scriptBlocks.push({ type: 'slugline', text: val.toUpperCase() });
+        document.getElementById('input-slugline').value = '';
+      } else if (currentBlockType === 'action') {
+        const val = document.getElementById('input-action').value.trim();
+        if (!val) return showToast('Please enter an Action description.');
+        scriptBlocks.push({ type: 'action', text: val });
+        document.getElementById('input-action').value = '';
+      } else if (currentBlockType === 'dialogue') {
+        const charVal = document.getElementById('input-character').value.trim();
+        const parenVal = document.getElementById('input-parenthetical').value.trim();
+        const dialVal = document.getElementById('input-dialogue').value.trim();
+        if (!charVal || !dialVal) return showToast('Please enter both a Character name and Dialogue.');
+        scriptBlocks.push({
+          type: 'dialogue',
+          character: charVal.toUpperCase(),
+          parenthetical: parenVal,
+          text: dialVal
+        });
+        document.getElementById('input-parenthetical').value = '';
+        document.getElementById('input-dialogue').value = '';
+      }
+      renderScript();
+      showToast('Added to screenplay!');
+    }
+
+    function insertBeatPreset(beatIdx) {
+      const preset = balconyBeats[beatIdx].presetBlock;
+      scriptBlocks.push({ ...preset });
+      renderScript();
+      showToast(`Inserted ${balconyBeats[beatIdx].title}!`);
+    }
+
+    function moveBlock(index, direction) {
+      const target = index + direction;
+      if (target < 0 || target >= scriptBlocks.length) return;
+      const temp = scriptBlocks[index];
+      scriptBlocks[index] = scriptBlocks[target];
+      scriptBlocks[target] = temp;
+      renderScript();
+    }
+
+    function deleteBlock(index) {
+      scriptBlocks.splice(index, 1);
+      renderScript();
+    }
+
+    function resetDemoScript() {
+      scriptBlocks = JSON.parse(JSON.stringify(starterBlocks));
+      renderScript();
+      showToast('Reset to starter draft.');
+    }
+
+    function applySettingPreset() {
+      const setting = document.getElementById('meta-setting').value;
+      const slugInput = document.getElementById('input-slugline');
+      if (setting === 'Renaissance Verona') {
+        slugInput.value = 'EXT. CAPULET ORCHARD - NIGHT';
+      } else if (setting === 'Modern Urban Fire Escape') {
+        slugInput.value = 'EXT. APARTMENT FIRE ESCAPE - ALLEYWAY - NIGHT';
+      } else if (setting === 'High-Security Surveillance Mansion') {
+        slugInput.value = 'EXT. CAPULET COMPOUND - PERIMETER WALL - NIGHT';
+      }
+      renderScript();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderScript() {
+      // Update Header Metadata
+      const title = document.getElementById('meta-title').value.trim() || 'THE BALCONY SCENE';
+      const group = document.getElementById('meta-group').value.trim();
+      const setting = document.getElementById('meta-setting').value;
+      const members = document.getElementById('meta-members').value.trim();
+
+      document.getElementById('preview-title').textContent = title;
+      document.getElementById('preview-setting').textContent = `Setting: ${setting}`;
+      document.getElementById('preview-group').textContent = group ? `Written by: ${group}` : '';
+      document.getElementById('preview-members').textContent = members ? `Team: ${members}` : '';
+
+      // Render Formatted Screenplay Output
+      const outputEl = document.getElementById('script-output');
+      if (scriptBlocks.length === 0) {
+        outputEl.innerHTML = `<p class="py-12 text-center italic text-stone-400">Your screenplay page is currently blank. Add a Slugline, Action, or Shakespeare Beat on the left to begin.</p>`;
+      } else {
+        outputEl.innerHTML = scriptBlocks.map(b => {
+          if (b.type === 'slugline') {
+            return `<div class="sp-slugline">${escapeHtml(b.text)}</div>`;
+          } else if (b.type === 'action') {
+            return `<div class="sp-action">${escapeHtml(b.text)}</div>`;
+          } else if (b.type === 'dialogue') {
+            const parenHtml = b.parenthetical ? `<div class="sp-parenthetical">(${escapeHtml(b.parenthetical.replace(/^\(|\)$/g, ''))})</div>` : '';
+            return `
+              <div class="sp-character">${escapeHtml(b.character)}</div>
+              ${parenHtml}
+              <div class="sp-dialogue">${escapeHtml(b.text)}</div>
+            `;
+          }
+          return '';
+        }).join('');
+      }
+
+      // Render Compact Block Manager List
+      const managerEl = document.getElementById('block-manager-list');
+      managerEl.innerHTML = scriptBlocks.map((b, i) => {
+        const label = b.type === 'dialogue' ? `${b.character}: ${b.text}` : b.text;
+        const badgeColor = b.type === 'slugline' ? 'text-amber-400' : (b.type === 'action' ? 'text-sky-400' : 'text-emerald-400');
+        return `
+          <div class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-midnight px-3 py-2">
+            <div class="truncate">
+              <span class="mr-1.5 font-script text-[10px] font-bold uppercase ${badgeColor}">[${b.type}]</span>
+              <span class="text-slate-300">${escapeHtml(label)}</span>
+            </div>
+            <div class="flex shrink-0 items-center gap-1">
+              <button onclick="moveBlock(${i}, -1)" title="Move Up" class="rounded px-1.5 py-0.5 text-slate-400 hover:bg-slate-800 hover:text-white">↑</button>
+              <button onclick="moveBlock(${i}, 1)" title="Move Down" class="rounded px-1.5 py-0.5 text-slate-400 hover:bg-slate-800 hover:text-white">↓</button>
+              <button onclick="deleteBlock(${i})" title="Delete" class="rounded px-1.5 py-0.5 text-rose-400 hover:bg-rose-950">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Calculate Estimated Page Count & Screen Time (Approx. 52 formatted lines = 1 page = 60 seconds)
+      let estimatedLines = 4; // header lines
+      scriptBlocks.forEach(b => {
+        if (b.type === 'slugline') estimatedLines += 2;
+        if (b.type === 'action') estimatedLines += Math.ceil(b.text.length / 58) + 1;
+        if (b.type === 'dialogue') {
+          estimatedLines += 2 + (b.parenthetical ? 1 : 0) + Math.ceil(b.text.length / 35);
+        }
+      });
+
+      const pages = Math.max(0.2, (estimatedLines / 52)).toFixed(1);
+      const totalSeconds = Math.round((estimatedLines / 52) * 60);
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+
+      document.getElementById('stat-pages').textContent = pages;
+      document.getElementById('stat-time').textContent = `${mins} min ${secs < 10 ? '0' : ''}${secs} sec`;
+
+      saveScriptState();
+    }
+
+    // Export as Clean Industry-Formatted Plain Text (.txt)
+    function downloadTxt() {
+      const title = document.getElementById('meta-title').value.trim() || 'THE BALCONY SCENE';
+      const group = document.getElementById('meta-group').value.trim();
+      const setting = document.getElementById('meta-setting').value;
+      const members = document.getElementById('meta-members').value.trim();
+
+      let lines = [];
+      lines.push(title.toUpperCase());
+      lines.push("Adapted from William Shakespeare's Romeo and Juliet (Act II, Scene 2)");
+      lines.push(`Setting: ${setting}`);
+      if (group) lines.push(`Group: ${group}`);
+      if (members) lines.push(`Members: ${members}`);
+      lines.push('====================================================================\n');
+
+      scriptBlocks.forEach(b => {
+        if (b.type === 'slugline') {
+          lines.push(`\n${b.text.toUpperCase()}\n`);
+        } else if (b.type === 'action') {
+          lines.push(`${b.text}\n`);
+        } else if (b.type === 'dialogue') {
+          lines.push(`                    ${b.character.toUpperCase()}`);
+          if (b.parenthetical) {
+            lines.push(`               (${b.parenthetical.replace(/^\(|\)$/g, '')})`);
+          }
+          lines.push(`          ${b.text}\n`);
+        }
+      });
+
+      lines.push('\n                         — END OF SCENE —');
+
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Screenplay downloaded as .TXT!');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBeats();
+      loadSavedScript();
+    });
+  </script>
+</body>
+</html>
